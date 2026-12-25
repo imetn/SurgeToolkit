@@ -1,20 +1,59 @@
-# Claude-specific endpoints. Shared telemetry domains belong to the general AI rules.
+# Claude / Anthropic full-chain routing rules (core, ecosystem, telemetry, support, anti-fraud, captcha, KYC, official IP/ASN).
 # Base domains: https://github.com/blackmatrix7/ios_rule_script
+# Note: 34.8.0.0/16 (shared Google Cloud range) is intentionally excluded to avoid hijacking unrelated GCP traffic.
+
+# Core & official ecosystem
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.team
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,servd-anthropic-website.b-cdn.net
+
+# Telemetry, support, anti-fraud, push & billing beacons
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercom-messenger.com
+DOMAIN-SUFFIX,us5.datadoghq.com
 DOMAIN,browser-intake-us5-datadoghq.com
 DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,us.sentry.io
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,usefathom.com
+DOMAIN,fcmtoken.googleapis.com
+DOMAIN,r.stripe.com
+
+# High-sensitivity captcha & KYC verification
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN,challenges.cloudflare.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
+
+# Keyword fallback
 DOMAIN-KEYWORD,anthropic
 DOMAIN-KEYWORD,claude
-IP-CIDR,160.79.104.0/23,no-resolve
+
+# Anthropic official IP ranges & ASN (ARIN AP-2440 / AS399358)
+IP-CIDR,160.79.104.0/21,no-resolve
+IP-CIDR,153.61.208.0/20,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
 IP-CIDR6,2607:6bc0::/48,no-resolve
 IP-ASN,399358,no-resolve
